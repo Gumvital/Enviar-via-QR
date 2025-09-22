@@ -1,0 +1,89 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #e3f2fd;
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+}
+
+h1 {
+  color: #0d47a1;
+  margin-bottom: 10px;
+}
+
+p {
+  color: #333;
+  font-size: 16px;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.tabs button {
+  background-color: #1976d2;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.tabs button:hover {
+  background-color: #1565c0;
+}
+
+.tab {
+  display: none;
+  margin-top: 20px;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.tab.active {
+  display: block;
+}
+
+input[type="file"],
+textarea,
+button {
+  margin: 10px auto;
+  display: block;
+  font-size: 16px;
+  width: 80%;
+  max-width: 400px;
+}
+
+textarea {
+  height: 120px;
+  resize: vertical;
+  border: 1px solid #90caf9;
+  border-radius: 5px;
+  padding: 10px;
+  background-color: #f1f8ff;
+}
+
+button {
+  background-color: #0288d1;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+button:hover {
+  background-color: #0277bd;
+}
+
+img, canvas, video {
+  max-width: 300px;
+  margin-top: 10px;
+  border: 2px solid #90caf9;
+  border-radius: 5px;
+}

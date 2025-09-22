@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Gumvital Fragmentado</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Gumvital</h1>
+  <p>Transforma imagens em múltiplos QR Codes e reconstrói offline via câmera ou código manual.</p>
+
+  <div class="tabs">
+    <button onclick="showTab('input')">1. Input</button>
+    <button onclick="showTab('output')">2. Output</button>
+  </div>
+
+  <div id="input" class="tab active">
+    <h2>Etapa 1: Enviar Imagem</h2>
+    <input type="file" id="imageInput" accept="image/*">
+    <img id="preview" src="" alt="Pré-visualização"><br>
+
+    <h3>Etapa 2: Código da Imagem</h3>
+    <textarea id="imageCode" placeholder="Código base64 gerado..."></textarea>
+    <button onclick="copyCode('imageCode')">Copiar Código</button>
+
+    <h3>Etapa 3: Gerar QR por partes</h3>
+    <p id="qrStatus">Parte 0 de 0</p>
+    <canvas id="qrCanvas"></canvas>
+    <button onclick="nextQR()">Próximo QR</button>
+    <button id="finalizeBtn" disabled onclick="alert('QRs enviados. Pronto para escanear no outro dispositivo.')">Finalizar envio</button>
+  </div>
+
+  <div id="output" class="tab">
+    <h2>Etapa 1: Ler QR via Câmera</h2>
+    <video id="video" autoplay></video>
+    <button onclick="scanPart()">Ler Parte</button>
+    <p id="receivedStatus">Partes recebidas: 0</p>
+
+    <h3>Ou digite/cole o código manualmente:</h3>
+    <textarea id="manualCode" placeholder="Cole o código completo aqui..."></textarea>
+    <button onclick="rebuildManual()">Gerar Imagem</button>
+
+    <h3>Etapa 2: Imagem Reconstruída</h3>
+    <canvas id="outputCanvas"></canvas>
+    <button onclick="saveImage()">Salvar Imagem</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr/dist/jsQR.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
